@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuaför Hair Planet – Tarabya, Sarıyer, İstanbul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { background: #0D0D0D; color: #F2F2F2; font-family: 'Inter', sans-serif; font-weight: 300; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0D0D0D; }
+  ::-webkit-scrollbar-thumb { background: #D4A853; }
+
+  /* ───── NAV ───── */
+  #navbar {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    padding: 22px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease, border-bottom 0.4s ease, padding 0.4s ease;
+    background: transparent;
+  }
+  #navbar.scrolled {
+    background: #0D0D0D;
+    border-bottom: 1px solid #D4A853;
+    padding: 16px 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #D4A853;
+    letter-spacing: 2px;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #F2F2F2;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: #D4A853;
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: #D4A853; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D4A853;
+    border: 1px solid #D4A853;
+    padding: 12px 24px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-cta:hover { background: #D4A853; color: #0D0D0D; }
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: #D4A853;
+    transition: all 0.3s;
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(13,13,13,0.98);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu-close {
+    position: absolute; top: 28px; right: 36px;
+    font-size: 32px; color: #D4A853; cursor: pointer;
+    background: none; border: none; line-height: 1;
+    font-family: 'Inter', sans-serif;
+  }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #F2F2F2;
+    padding: 22px 0;
+    text-align: center;
+    width: 260px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: #D4A853; }
+  .mobile-divider {
+    width: 260px; height: 1px;
+    background: #D4A853; opacity: 0.3;
+  }
+  .mobile-menu-cta {
+    margin-top: 32px;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid #D4A853;
+    padding: 14px 36px !important;
+    color: #D4A853 !important;
+    font-weight: 600 !important;
+  }
+
+  /* ───── HERO ───── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: #0D0D0D;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(212,168,83,0.04) 0%, transparent 60%),
+      linear-gradient(135deg, #0D0D0D 0%, #1a1208 40%, #0D0D0D 100%);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, #0D0D0D 0%, transparent 40%, #0D0D0D 100%),
+      linear-gradient(to right, #0D0D0D 0%, transparent 60%);
+  }
+  /* Decorative photo-like gradient layer */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='800' height='900' viewBox='0 0 800 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='60%25' cy='40%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23D4A853' stop-opacity='0.06'/%3E%3Cstop offset='100%25' stop-color='%230D0D0D' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='900' fill='url(%23g1)'/%3E%3C/svg%3E") center/cover no-repeat;
+    opacity: 0.8;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 140px 60px 100px;
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .hero-text { max-width: 600px; }
+  .hero-gold-line {
+    width: 80px; height: 1px;
+    background: #D4A853;
+    margin-bottom: 24px;
+  }
+  .hero-location {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #D4A853;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.05;
+    color: #F2F2F2;
+    margin-bottom: 24px;
+  }
+  .hero-title .gold { color: #D4A853; }
+  .hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #8A8A8A;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-rating {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 44px;
+  }
+  .stars { color: #D4A853; font-size: 16px; letter-spacing: 2px; }
+  .rating-score {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 15px;
+    color: #D4A853;
+  }
+  .rating-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; color: #8A8A8A;
+  }
+  .hero-btns { display: flex; gap: 18px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: #D4A853; color: #0D0D0D;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 12px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 20px 48px;
+    border: 1px solid #D4A853;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: transparent; color: #D4A853; }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent; color: #D4A853;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500; font-size: 12px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 20px 36px;
+    border: 1px solid #D4A853;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #D4A853; color: #0D0D0D; }
+
+  /* Hero deco */
+  .hero-deco {
+    position: relative;
+    width: 420px; height: 420px;
+    flex-shrink: 0;
+  }
+  .hero-deco-circle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.25);
+  }
+  .hero-deco-circle-sm {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.12);
+  }
+  .hero-deco-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #D4A853;
+    top: 40px; right: 80px;
+  }
+  .hero-deco-dot2 {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(212,168,83,0.5);
+    bottom: 60px; left: 50px;
+  }
+  .hero-deco-line {
+    position: absolute;
+    width: 1px; height: 120px;
+    background: linear-gradient(to bottom, transparent, #D4A853, transparent);
+    right: 40px; top: 50%; transform: translateY(-50%);
+  }
+  .hero-deco-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-style: italic;
+    color: rgba(212,168,83,0.2);
+    letter-spacing: 2px; white-space: nowrap;
+  }
+
+  /* ───── SECTION COMMON ───── */
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 5px; text-transform: uppercase;
+    color: #D4A853;
+    margin-bottom: 16px;
+  }
+  .section-gold-line {
+    width: 40px; height: 1px;
+    background: #D4A853;
+    margin-bottom: 20px;
+  }
+  .section-gold-line.center { margin-left: auto; margin-right: auto; }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    color: #F2F2F2;
+    line-height: 1.2;
+  }
+
+  /* ───── ABOUT ───── */
+  #about { background: #1A1A1A; }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .about-image-col {
+    position: relative; overflow: hidden;
+    min-height: 500px;
+  }
+  .about-image-placeholder {
+    position: absolute; inset: -20px 0 -20px 0;
+    background:
+      linear-gradient(135deg, #1a120a 0%, #2a1f0f 30%, #1A1A1A 70%, #111 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-image-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-image-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 40% 60%, rgba(212,168,83,0.08) 0%, transparent 60%),
+      linear-gradient(to right, transparent 60%, #1A1A1A 100%);
+  }
+  .about-img-deco {
+    font-family: 'Playfair Display', serif;
+    font-size: 140px; font-weight: 800; font-style: italic;
+    color: rgba(212,168,83,0.05);
+    user-select: none; line-height: 1;
+    z-index: 1;
+  }
+  .about-scissors {
+    position: absolute;
+    font-size: 80px;
+    color: rgba(212,168,83,0.12);
+    bottom: 60px; right: 40px;
+    transform: rotate(-30deg);
+  }
+  .about-text-col {
+    padding: 80px 70px 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px; font-weight: 300;
+    color: #F2F2F2; line-height: 1.9;
+    margin-top: 24px; margin-bottom: 48px;
+  }
+  .about-stats {
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(212,168,83,0.15);
+    padding-top: 40px;
+  }
+  .stat-item {
+    flex: 1;
+    padding: 0 28px 0 0;
+    border-right: 1px solid rgba(212,168,83,0.2);
+  }
+  .stat-item:last-child { border-right: none; padding-right: 0; padding-left: 28px; }
+  .stat-item:nth-child(2) { padding: 0 28px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: #D4A853; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #8A8A8A;
+  }
+
+  /* ───── SERVICES ───── */
+  #services { background: #0D0D0D; padding: 100px 60px; }
+  .services-header { text-align: center; margin-bottom: 70px; }
+  .services-header .section-label { text-align: center; }
+  .services-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .service-card {
+    background: #1A1A1A;
+    border-left: 3px solid #D4A853;
+    padding: 44px 36px 44px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s, border-left-width 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    background: #222222;
+    border-left-width: 6px;
+    box-shadow: -4px 0 20px rgba(212,168,83,0.12), inset 0 0 40px rgba(212,168,83,0.03);
+  }
+  .service-num {
+    position: absolute; top: 20px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 800;
+    color: #D4A853; opacity: 0.15;
+    line-height: 1; user-select: none;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: #F2F2F2; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .service-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 300;
+    color: #8A8A8A; line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+  .services-cta {
+    max-width: 1100px; margin: 48px auto 0;
+    display: block;
+    background: #D4A853; color: #0D0D0D;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 22px 48px;
+    text-align: center;
+    border: 1px solid #D4A853;
+    transition: background 0.3s, color 0.3s;
+  }
+  .services-cta:hover { background: transparent; color: #D4A853; }
+
+  /* ───── TESTIMONIALS ───── */
+  #testimonials { background: #1A1A1A; padding: 100px 60px; }
+  .testimonials-header { text-align: center; margin-bottom: 20px; }
+  .testimonials-header .section-label { text-align: center; }
+  .testimonials-sub {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; color: #D4A853;
+    margin-bottom: 70px;
+    letter-spacing: 1px;
+  }
+  .testimonials-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .testimonial-card {
+    background: #111;
+    padding: 44px 36px;
+    position: relative;
+    border-bottom: 1px solid rgba(212,168,83,0.1);
+  }
+  .testimonial-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; font-weight: 700;
+    color: #D4A853; opacity: 0.25;
+    line-height: 0.8;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .testimonial-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 300;
+    font-style: italic;
+    color: #F2F2F2; line-height: 1.9;
+    margin-bottom: 28px;
+  }
+  .testimonial-footer {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .t-stars { color: #D4A853; font-size: 13px; letter-spacing: 1px; }
+  .t-source {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; color: #8A8A8A;
+    letter-spacing: 1px;
+  }
+  .reviews-link {
+    display: block; text-align: center;
+    margin-top: 56px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #D4A853;
+    position: relative; display: inline-flex;
+    margin-left: auto; margin-right: auto;
+    padding-bottom: 4px;
+  }
+  .reviews-link-wrap { text-align: center; margin-top: 56px; }
+  .reviews-link::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: #D4A853;
+    transition: width 0.3s;
+  }
+  .reviews-link:hover::after { width: 100%; }
+
+  /* ───── CONTACT ───── */
+  #contact { background: #0D0D0D; padding: 100px 60px 0; }
+  .contact-header { text-align: center; margin-bottom: 60px; }
+  .contact-header .section-label { text-align: center; }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 55fr 45fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .map-wrap {
+    border: 2px solid #D4A853;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .map-wrap iframe {
+    width: 100%; height: 100%;
+    border: none; display: block;
+    filter: grayscale(30%) contrast(1.05);
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 36px; padding-top: 8px; }
+  .contact-item {}
+  .contact-item-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: #D4A853; margin-bottom: 10px;
+  }
+  .contact-item-value {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2.5vw, 28px);
+    color: #F2F2F2; display: block;
+    transition: color 0.3s;
+  }
+  .contact-item-value:hover { color: #D4A853; }
+  .contact-item-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; color: #8A8A8A;
+    margin-top: 6px;
+  }
+  .contact-item-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 300;
+    color: #F2F2F2; line-height: 1.7;
+  }
+  .contact-cta-bar {
+    max-width: 100%; margin-top: 70px;
+    background: #D4A853; color: #0D0D0D;
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; padding: 26px 40px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s;
+    border: none;
+  }
+  .contact-cta-bar:hover { background: #E8C97A; }
+  .wa-icon {
+    width: 22px; height: 22px; flex-shrink: 0;
+  }
+
+  /* ───── FOOTER ───── */
+  #footer { background: #0A0A0A; padding: 60px 60px 30px; }
+  .footer-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .footer-brand { flex: 1; min-width: 180px; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: #D4A853; margin-bottom: 8px;
+  }
+  .footer-brand-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; color: #8A8A8A;
+    letter-spacing: 2px;
+  }
+  .footer-nav {
+    display: flex; gap: 32px;
+    align-items: center; flex-wrap: wrap;
+    justify-content: center; flex: 1;
+  }
+  .footer-nav a {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #8A8A8A;
+    transition: color 0.3s;
+  }
+  .footer-nav a:hover { color: #D4A853; }
+  .footer-phone {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; color: #F2F2F2;
+    text-align: right; flex: 1;
+    min-width: 180px;
+  }
+  .footer-phone a { transition: color 0.3s; }
+  .footer-phone a:hover { color: #D4A853; }
+  .footer-divider {
+    width: 100%; height: 1px;
+    background: #D4A853; opacity: 0.2;
+    margin-bottom: 28px;
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; color: #8A8A8A;
+  }
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-style: italic;
+    color: rgba(212,168,83,0.4);
+  }
+
+  /* ───── FLOATING WHATSAPP ───── */
+  .wa-float {
+    position: fixed; bottom: 32px; right: 32px; z-index: 999;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.55);
+  }
+  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* ───── ANIMATIONS ───── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-in {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 1024px) {
+    #navbar { padding: 20px 36px; }
+    #navbar.scrolled { padding: 14px 36px; }
+    .nav-links { gap: 24px; }
+    .hero-content { padding: 130px 36px 90px; }
+    .hero-deco { width: 280px; height: 280px; }
+    .hero-deco-circle { width: 250px; height: 250px; }
+    .hero-deco-circle-sm { width: 170px; height: 170px; }
+    .about-text-col { padding: 60px 40px; }
+    #services { padding: 80px 36px; }
+    #testimonials { padding: 80px 36px; }
+    #contact { padding: 80px 36px 0; }
+    #footer { padding: 50px 36px 26px; }
+  }
+
+  @media (max-width: 768px) {
+    #navbar { padding: 18px 24px; }
+    #navbar.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-content { padding: 110px 24px 80px; flex-direction: column; text-align: center; }
+    .hero-text { max-width: 100%; }
+    .hero-gold-line { margin: 0 auto 24px; }
+    .hero-subtitle { margin: 0 auto 28px; }
+    .hero-rating { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .hero-deco { display: none; }
+
+    .about-inner { grid-template-columns: 1fr; }
+    .about-image-col { min-height: 50vh; }
+    .about-image-placeholder { position: relative; inset: auto; min-height: 50vh; }
+    .about-image-inner { min-height: 50vh; }
+    .about-text-col { padding: 50px 24px; }
+    .about-stats { flex-direction: column; gap: 28px; border-top: 1px solid rgba(212,168,83,0.15); }
+    .stat-item, .stat-item:nth-child(2), .stat-item:last-child {
+      padding: 0; border-right: none;
+      border-bottom: 1px solid rgba(212,168,83,0.1);
+      padding-bottom: 20px;
+    }
+    .stat-item:last-child { border-bottom: none; }
+
+    #services { padding: 70px 20px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .service-card { padding: 36px 24px 36px 28px; }
+
+    #testimonials { padding: 70px 20px; }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 2px; }
+
+    #contact { padding: 70px 20px 0; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .map-wrap { aspect-ratio: 4/3; }
+
+    #footer { padding: 44px 20px 24px; }
+    .footer-top { flex-direction: column; gap: 28px; text-align: center; }
+    .footer-nav { justify-content: center; gap: 20px; }
+    .footer-phone { text-align: center; }
+    .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 36px; }
+    .btn-primary, .btn-secondary { padding: 16px 28px; font-size: 11px; }
+    .section-heading { font-size: 28px; }
+    .services-cta { padding: 20px 24px; font-size: 11px; letter-spacing: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">HAIR PLANET</a>
+  <ul class="nav-links">
+    <li><a href="#about">Hakkımızda</a></li>
+    <li><a href="#services">Hizmetler</a></li>
+    <li><a href="#testimonials">Yorumlar</a></li>
+    <li><a href="#contact">İletişim</a></li>
+  </ul>
+  <a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="nav-cta">Randevu Al</a>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="#about" class="mobile-menu-link" onclick="closeMobileMenu()">Hakkımızda</a>
+  <div class="mobile-divider"></div>
+  <a href="#services" class="mobile-menu-link" onclick="closeMobileMenu()">Hizmetler</a>
+  <div class="mobile-divider"></div>
+  <a href="#testimonials" class="mobile-menu-link" onclick="closeMobileMenu()">Yorumlar</a>
+  <div class="mobile-divider"></div>
+  <a href="#contact" class="mobile-menu-link" onclick="closeMobileMenu()">İletişim</a>
+  <a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="mobile-menu-cta" onclick="closeMobileMenu()">Randevu Al</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-gold-line fade-in"></div>
+      <p class="hero-location fade-up">Tarabya · Sarıyer · İstanbul</p>
+      <h1 class="hero-title fade-up">
+        Kuaför<br>
+        <span class="gold">Hair Planet</span>
+      </h1>
+      <p class="hero-subtitle fade-up">Tarabya'nın kalbinde, yıllardır güvenle tercih edilen profesyonel kadın kuaförü. Tarzınızı keşfedin.</p>
+      <div class="hero-rating fade-up">
+        <span class="stars">★★★★½</span>
+        <span class="rating-score">4.5/5</span>
+        <span class="rating-count">· 116 Google Yorumu</span>
+      </div>
+      <div class="hero-btns fade-up">
+        <a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="btn-primary">Randevu Al</a>
+        <a href="#services" class="btn-secondary">Hizmetlerimiz ↓</a>
+      </div>
+    </div>
+    <div class="hero-deco" aria-hidden="true">
+      <div class="hero-deco-circle"></div>
+      <div class="hero-deco-circle-sm"></div>
+      <div class="hero-deco-dot"></div>
+      <div class="hero-deco-dot2"></div>
+      <div class="hero-deco-line"></div>
+      <div class="hero-deco-text">Hair Planet</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-col">
+      <div class="about-image-placeholder">
+        <div class="about-image-inner">
+          <div class="about-img-deco" aria-hidden="true">HP</div>
+          <div class="about-scissors" aria-hidden="true">✂</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text-col">
+      <div class="section-gold-line fade-in"></div>
+      <p class="section-label fade-up">Hakkımızda</p>
+      <h2 class="section-heading fade-up">Güzelliğinize Değer Katan Profesyonel Dokunuş</h2>
+      <p class="about-body fade-up">Hair Planet olarak uzun yıllardır Tarabya ve Sarıyer bölgesinde kadın kuaförü hizmeti vermenin gururunu yaşıyoruz. Saç kesimi, boyama, bakım ve tüm güzellik hizmetlerinde uzmanlaşmış profesyonel ekibimiz, her müşterimize özel çözümler sunuyor. Can Bey ve ekibinin ustalığı, yurt dışından bile müşterilerimizin bize dönmesini sağlıyor.</p>
+      <div class="about-stats fade-up">
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Yıllık Tecrübe</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">116</div>
+          <div class="stat-label">Google Yorumu</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.5★</div>
+          <div class="stat-label">Müşteri Puanı</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-gold-line center fade-in"></div>
+    <p class="section-label fade-up">Hizmetlerimiz</p>
+    <h2 class="section-heading fade-up">Uzman Eller, Kusursuz Sonuçlar</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">01</div>
+      <div class="service-name">Saç Kesimi</div>
+      <div class="service-desc">Yüz hatlarınıza ve kişisel tarzınıza özel profesyonel saç kesim hizmeti. Modern ve klasik tekniklerle.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">02</div>
+      <div class="service-name">Saç Boyama &amp; Renklendirme</div>
+      <div class="service-desc">Ombre, balayaj, röfle ve tüm renklendirme teknikleri. Sıfır yıpranma garantisi ile hayalinizdeki renge kavuşun.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">03</div>
+      <div class="service-name">Saç Bakım &amp; Onarım</div>
+      <div class="service-desc">Keratin bakımı, saç botoksu, nem terapisi. Yıpranmış saçlarınıza hayat veren profesyonel bakım protokolleri.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">04</div>
+      <div class="service-name">Fön &amp; Saç Tasarımı</div>
+      <div class="service-desc">Günlük şıklık için fön, özel davetler için profesyonel saç tasarımı ve styling hizmetleri.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">05</div>
+      <div class="service-name">Gelin Saçı &amp; Makyaj</div>
+      <div class="service-desc">Hayatınızın en özel gününde rüya gibi bir görünüm. Prova dahil komple gelin paketi.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num" aria-hidden="true">06</div>
+      <div class="service-name">Cilt Bakımı &amp; Güzellik</div>
+      <div class="service-desc">Profesyonel cilt bakımı, kaş tasarımı ve güzellik uygulamaları ile baştan aşağı yenilenin.</div>
+    </div>
+  </div>
+  <a href="tel:+902122232938" class="services-cta fade-up">Hemen Randevu Alın → (0212) 223 29 38</a>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-gold-line center fade-in"></div>
+    <p class="section-label fade-up">Müşteri Yorumları</p>
+    <h2 class="section-heading fade-up">Müşterilerimizin Sözleri</h2>
+  </div>
+  <p class="testimonials-sub fade-up">⭐ 4.5/5 puan · 116 Google değerlendirmesi</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+      <p class="testimonial-text">Yıllardır saçlarımı güvenle teslim ettiğim tek adres. Yurt dışında yaşadığım dönem bile Can Bey bir saç keserdi 1 sene tatile gelene kadar kullanırdım. Sarıya dönmek istedim sıfır yıpranmayla istediğim sonucu aldım.</p>
+      <div class="testimonial-footer">
+        <span class="t-stars">★★★★★</span>
+        <span class="t-source">Google Yorumu</span>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+      <p class="testimonial-text">Senelerdir ailecek geldiğimiz kuaförümüz. İşini ustalıkla yapan profesyoneller ve güzel kalpli insanlarla dolup taşan sıcacık bir yer. İyi ki varsın Hair Planet, seni çok seviyoruz!</p>
+      <div class="testimonial-footer">
+        <span class="t-stars">★★★★★</span>
+        <span class="t-source">Google Yorumu</span>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+      <p class="testimonial-text">Yıllardır vazgeçilmezim olan yer. Tek hizmetle başlayıp, diğerleriyle sıra sıra devam ediyorum. Sundukları hizmetler zaten bölgenin değerini artırıyor resmen.</p>
+      <div class="testimonial-footer">
+        <span class="t-stars">★★★★★</span>
+        <span class="t-source">Google Yorumu</span>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-link-wrap">
+    <a href="https://www.google.com/maps/place/Kuaf%C3%B6r+Hair+Planet/@41.1735,29.0573,17z" target="_blank" class="reviews-link fade-up">Google'da Tüm Yorumları Okuyun →</a>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-header">
+    <div class="section-gold-line center fade-in"></div>
+    <p class="section-label fade-up">İletişim</p>
+    <h2 class="section-heading fade-up">Ziyaret Edin</h2>
+  </div>
+  <div class="contact-inner">
+    <div class="map-wrap fade-in">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3002.8!2d29.0573!3d41.1735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab5e9c6a18f4b%3A0xf2e9be9edf5e6b14!2sKuaf%C3%B6r+Hair+Planet!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Hair Planet Harita">
+      </iframe>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item fade-up">
+        <div class="contact-item-label">Telefon</div>
+        <a href="tel:+902122232938" class="contact-item-value">(0212) 223 29 38</a>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-item-label">WhatsApp</div>
+        <a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="contact-item-value">(0212) 223 29 38</a>
+        <div class="contact-item-sub">Hızlı randevu için mesaj gönderin</div>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-item-label">Adres</div>
+        <div class="contact-item-body">Tarabya, Tarabya Bayırı Cad. / Han Çayırı Yolu Sok.<br>Adalet Sitesi 1. Blok 64-1 D:1,<br>34457 Sarıyer/İstanbul</div>
+      </div>
+      <div class="contact-item fade-up">
+        <div class="contact-item-label">Çalışma Saatleri</div>
+        <div class="contact-item-body">Pazartesi – Cumartesi: 09:00 – 20:00<br><span style="color:#8A8A8A;">Pazar: Kapalı</span></div>
+      </div>
+    </div>
+  </div>
+  <a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="contact-cta-bar fade-up">
+    <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    WhatsApp ile Randevu Alın
+  </a>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">HAIR PLANET</div>
+      <div class="footer-brand-sub">Tarabya · Sarıyer · İstanbul</div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigasyon">
+      <a href="#about">Hakkımızda</a>
+      <a href="#services">Hizmetler</a>
+      <a href="#testimonials">Yorumlar</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+    <div class="footer-phone">
+      <a href="tel:+902122232938">(0212) 223 29 38</a>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Kuaför Hair Planet. Tüm hakları saklıdır.</div>
+    <div class="footer-tagline">Güzellik bir sanattır.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" class="wa-float" aria-label="WhatsApp ile iletişime geç">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // ── HAMBURGER ──
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose = document.getElementById('menuClose');
+  function openMobileMenu() { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMobileMenu() { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; }
+  hamburgerBtn.addEventListener('click', openMobileMenu);
+  menuClose.addEventListener('click', closeMobileMenu);
+
+  // ── INTERSECTION OBSERVER ──
+  const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Stagger children within grids
+  document.querySelectorAll('.fade-up, .fade-in').forEach((el, i) => {
+    // Check if inside a grid-like parent for stagger
+    const parent = el.closest('.services-grid, .testimonials-grid, .about-stats');
+    if (parent) {
+      const siblings = Array.from(parent.querySelectorAll('.fade-up, .fade-in'));
+      const idx = siblings.indexOf(el);
+      el.dataset.delay = idx * 80;
+    }
+    observer.observe(el);
+  });
+
+  // Hero elements animate on load
+  window.addEventListener('load', () => {
+    const heroEls = document.querySelectorAll('#hero .fade-up, #hero .fade-in');
+    heroEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+    });
+  });
+</script>
+</body>
+</html>
